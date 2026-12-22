@@ -25,5 +25,5 @@ exclude = [
   '^https?://([a-z0-9-]+\.)*example\.(com|org|net)',
   # The repo's own GitHub issue/PR/branch URLs: private-until-published or point at objects that
   # only exist after the PR that adds the link merges, so they 404 on the PR that introduces them.
-  '^https://github\.com/sourav-dhar/serve-glm-5-2/(pull|issues|tree|blob|compare)/',
+  '^https://github\.com/daharalabs/serve-glm-5-2/(pull|issues|tree|blob|compare)/',
 ]
