@@ -77,7 +77,7 @@ Every action is pinned by full commit SHA with the release tag in a trailing com
 Settings for `main`: a PR is required (no direct pushes) but no approving review is, because the repo is solo; the twelve required checks below must pass and the branch must be up to date; linear history; no force pushes or deletions. `link-check` and `pytest-py310` are not required; add `link-check` after it has been stable for a week. `enforce_admins` is true (owner decision, 2026-12-04): the rules bind the owner and any agent using the owner's token, so they hold by mechanism and not by convention. There is no lock-out risk, because no approving review is required and an admin can still edit or remove protection deliberately.
 
 ```bash
-gh api -X PUT repos/sourav-dhar/serve-glm-5-2/branches/main/protection --input - <<'JSON'
+gh api -X PUT repos/daharalabs/serve-glm-5-2/branches/main/protection --input - <<'JSON'
 {
   "required_status_checks": {
     "strict": true,
@@ -115,7 +115,7 @@ Caveat: `diff-cover` runs on pull requests only. A required check that is skippe
 Repository settings for squash-merge only (applied 2026-12-04; confirmed by the API: squash on, merge commits and rebase off, branches deleted after merge):
 
 ```bash
-gh api -X PATCH repos/sourav-dhar/serve-glm-5-2 \
+gh api -X PATCH repos/daharalabs/serve-glm-5-2 \
   -F allow_squash_merge=true \
   -F allow_merge_commit=false \
   -F allow_rebase_merge=false \
@@ -130,19 +130,19 @@ Proved on a throwaway draft PR (#56, closed unmerged, branch deleted) on 2026-12
 
 | Job | Planted defect | Failing run |
 |---|---|---|
-| `ruff` | unused imports and an unsorted import block in a new tool module | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137258) |
-| `mypy` | a type error in a new module (`tools/_planted.py`): "a module that is not in the baseline" | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137763) |
-| `pytest` | an untested file pulled `gateway` below its coverage floor (78.88% < 80.1%); no failing unit test was planted | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137703) |
-| `diff-cover` | seven changed lines with no test (0% on the planted file) | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137786) |
-| `gitleaks` | a fake API key in a test file (rule `generic-api-key`) | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137507) |
-| `scrub-guard` | the sentinel variable plus a planted sentinel string in a doc | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137615) |
-| `pr-text-scan` | the sentinel in the PR title (`FAIL title: banned name 'sentinel'`, no text echoed) | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962319/job/144889137288) |
+| `ruff` | unused imports and an unsorted import block in a new tool module | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137258) |
+| `mypy` | a type error in a new module (`tools/_planted.py`): "a module that is not in the baseline" | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137763) |
+| `pytest` | an untested file pulled `gateway` below its coverage floor (78.88% < 80.1%); no failing unit test was planted | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137703) |
+| `diff-cover` | seven changed lines with no test (0% on the planted file) | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137786) |
+| `gitleaks` | a fake API key in a test file (rule `generic-api-key`) | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137507) |
+| `scrub-guard` | the sentinel variable plus a planted sentinel string in a doc | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137615) |
+| `pr-text-scan` | the sentinel in the PR title (`FAIL title: banned name 'sentinel'`, no text echoed) | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962319/job/144889137288) |
 | `windows` | not planted: it passed on the proof run; a Windows-only failure has not been provoked |  |
 | `compose-smoke` | not planted: it passed on the proof run; a broken route has not been provoked |  |
-| `promtool` | a parse error in an alert expression | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137677) |
-| `kubeconform` | an unknown field (`replicaz`) in a Deployment under `-strict` | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962352/job/144889137672) |
+| `promtool` | a parse error in an alert expression | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137677) |
+| `kubeconform` | an unknown field (`replicaz`) in a Deployment under `-strict` | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962352/job/144889137672) |
 | `link-check` | not planted: informational and non-blocking by design |  |
-| `review-record` | an empty "Independent review" section on a `major` PR | [failing run](https://github.com/sourav-dhar/serve-glm-5-2/actions/runs/47287962422/job/144889185957) |
+| `review-record` | an empty "Independent review" section on a `major` PR | [failing run](https://github.com/daharalabs/serve-glm-5-2/actions/runs/47287962422/job/144889185957) |
 
 ## Not in CI
 
